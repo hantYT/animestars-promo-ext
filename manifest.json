@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PromoCode Smart Distributor",
+  "version": "1.0.0",
+  "description": "Умный распределитель промокодов с кастомизируемыми паттернами",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://asstars.tv/*",
+    "https://animestars.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://asstars.tv/*",
+        "https://animestars.org/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

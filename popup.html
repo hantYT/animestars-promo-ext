@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo Distributor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Распределитель промокодов</h1>
+    
+    <!-- Навигация по вкладкам -->
+    <div class="tabs-navigation">
+      <button class="tab-btn active" data-tab="distribution">Распределение</button>
+      <button class="tab-btn" data-tab="leaderboard">Таблица лидеров</button>
+      <button class="tab-btn" data-tab="progress">Прогресс</button>
+    </div>
+
+    <!-- Вкладка 1: Распределение и ввод промокодов -->
+    <div class="tab-content active" data-tab="distribution">
+      <!-- Секция промокодов -->
+    <section class="section">
+      <h2>Промокоды</h2>
+      <div class="promo-count-control">
+        <label for="promoCount">Количество промокодов:</label>
+        <input type="number" id="promoCount" min="1" max="10" value="3">
+        <button id="updatePromoCount" class="btn btn-secondary">Применить</button>
+      </div>
+      <div id="promosContainer" class="promos-container"></div>
+    </section>
+
+    <!-- Секция общего количества мест -->
+    <section class="section">
+      <h2>Общие настройки</h2>
+      <div class="form-group">
+        <label for="totalPlaces">Всего мест:</label>
+        <input type="number" id="totalPlaces" min="1" value="40" placeholder="40">
+      </div>
+    </section>
+
+    <!-- Секция паттернов распределения -->
+    <section class="section">
+      <h2>Паттерны распределения</h2>
+      <div id="patternsContainer" class="patterns-container"></div>
+      <button id="addPattern" class="btn btn-secondary">➕ Добавить паттерн</button>
+    </section>
+
+    <!-- Кнопка генерации -->
+    <button id="generate" class="btn btn-primary">🚀 Сгенерировать распределение</button>
+
+      <!-- Результат -->
+      <section id="resultSection" class="section result-section hidden">
+        <h2>Результат</h2>
+        <div id="resultContent"></div>
+      </section>
+    </div>
+
+    <!-- Вкладка 2: Таблица лидеров -->
+    <div class="tab-content" data-tab="leaderboard">
+      <section class="section">
+        <h2>Загрузка данных</h2>
+        <p style="font-size: 13px; color: #666; margin-bottom: 12px;">
+          Откройте страницу <strong>/clubs/boost/</strong> на сайте и нажмите кнопку загрузки
+        </p>
+        <button id="loadLeaderboard" class="btn btn-primary">📥 Загрузить таблицу с текущей страницы</button>
+      </section>
+
+      <section id="leaderboardSection" class="section hidden">
+        <h2>Таблица лидеров</h2>
+        <div id="leaderboardContent"></div>
+      </section>
+    </div>
+
+    <!-- Вкладка 3: Прогресс отправки -->
+    <div class="tab-content" data-tab="progress">
+      <section class="section">
+        <h2>Отправка сообщений</h2>
+        
+        <div id="sendStatus" class="send-status">
+          <div class="status-info">
+            <p><strong>Готово к отправке:</strong> <span id="readyCount">0</span> пользователей</p>
+            <p><strong>Таймаут между сообщениями:</strong> 3 секунды (макс. 40/мин)</p>
+          </div>
+        </div>
+
+        <button id="startSending" class="btn btn-primary" disabled>
+          📤 Отправить сообщения
+        </button>
+        <button id="stopSending" class="btn btn-secondary hidden" style="margin-top: 10px; background: #dc3545; color: white;">
+          ⏹️ Остановить отправку
+        </button>
+      </section>
+
+      <section id="progressSection" class="section hidden">
+        <h2>Прогресс</h2>
+        
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text">
+            <span id="progressText">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="progress-stats">
+          <div class="stat-item stat-success">
+            <div class="stat-label">Успешно</div>
+            <div class="stat-value" id="successCount">0</div>
+          </div>
+          <div class="stat-item stat-error">
+            <div class="stat-label">Ошибки</div>
+            <div class="stat-value" id="errorCount">0</div>
+          </div>
+          <div class="stat-item stat-pending">
+            <div class="stat-label">Осталось</div>
+            <div class="stat-value" id="pendingCount">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="logsSection" class="section hidden">
+        <h2>Логи отправки</h2>
+        <div id="logsContent" class="logs-content"></div>
+      </section>
+
+      <section id="errorsSection" class="section hidden">
+        <h2>⚠️ Пользователи с ошибками</h2>
+        <div id="errorsContent" class="errors-content"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="distributor.js"></script>
+  <script src="storage.js"></script>
+  <script src="parser.js"></script>
+  <script src="sender.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
